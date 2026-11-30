@@ -34,6 +34,7 @@ StoryStraightener/cyoa_paths/
 StoryStraightener/*.txt
 *.docx
 *.png
+!Ashes_of_the_Pact_outline__graph.png
 *.svg
 
 # Local agent guides & OS/editor clutter
