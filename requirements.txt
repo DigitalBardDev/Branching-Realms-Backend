@@ -1,0 +1,4 @@
+nltk==3.10.4
+textstat==0.7.13
+better_profanity==0.7.0
+graphviz==0.21

@@ -1,0 +1,21 @@
+[project]
+name = "branching-realms-backend"
+version = "1.0.0"
+description = "Branching narrative manuscript converter, validator, and linear path splitter."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+extend-exclude = [
+    "StoryConverter/hooks",
+    "StoryConverter/_internal",
+    "StoryConverter/nltk_data",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

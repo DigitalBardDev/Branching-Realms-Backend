@@ -1,5 +1,7 @@
 # Branching Realms Backend Pipeline
 
+[![CI](https://github.com/DigitalBardDev/Branching-Realms-Backend/actions/workflows/ci.yml/badge.svg)](https://github.com/DigitalBardDev/Branching-Realms-Backend/actions/workflows/ci.yml)
+
 A dual-utility Python automation suite that converts unstructured branching narrative manuscripts into validated JSON payloads and flattens decision graphs into linear text paths.
 
 ## PART 1: Overview
@@ -8,7 +10,7 @@ A dual-utility Python automation suite that converts unstructured branching narr
 Game writing workflows frequently produce raw text documents with manual node numbering and choice targets. Ingesting these files into an interactive game engine manually causes broken links, orphaned passages, and missing content. This repository automates the conversion, graph validation, and serialization pipeline, eliminating manual data entry while catching syntax and traversal errors before game assets reach production.
 
 ### Tech Stack
-* Python 3.11
+* Python 3.11+ (CI-verified on 3.13 & 3.14)
 * Tkinter (Desktop GUI)
 * PyInstaller (Windows binary compilation)
 * NLTK & WordNet (Text tokenization and synonym expansion)
@@ -69,4 +71,28 @@ The tools operate as local desktop utilities and do not require external network
   python StoryConverter/Story_Converter.py
   python StoryStraightener/LinearMaker.py
   ```
+
+---
+
+## PART 3: Automated Verification & CI
+
+The repository includes an offline, headless `pytest` + `ruff` verification suite isolated from production story directories and desktop GUI windows.
+
+### Local Setup & Verification
+```bash
+python -m venv .venv
+# Activate .venv (PowerShell: .\.venv\Scripts\Activate.ps1 | Bash: source .venv/bin/activate)
+pip install -r requirements.txt -r requirements-dev.txt
+python -c "import nltk; [nltk.download(p, quiet=True) for p in ('punkt', 'punkt_tab', 'wordnet')]"
+ruff check .
+pytest -v
+```
+
+### Continuous Integration
+On every push to `main`, pull request, and manual workflow dispatch, `.github/workflows/ci.yml` executes across Python **3.13** and **3.14** on `ubuntu-latest` to validate:
+* **Code Quality:** Static lint checks with `ruff check .`.
+* **StoryConverter Pipeline:** LF/CRLF manuscript parsing, choice target remapping, ID collision & single-write deduplication, text readability/profanity/WordNet emotion analytics, and negative validation checks (broken links, unreachable nodes, word-count drift, and empty choices).
+* **StoryStraightener Pipeline:** Section parsing, ending extraction, cycle-safe DFS traversal, linear path `.txt` export, DOT graph generation, and full Graphviz PNG/SVG binary rendering.
+* **Test Reporting:** Publishes JUnit XML artifacts (`junit-results-py3.13` / `junit-results-py3.14`) on every run.
+
 
